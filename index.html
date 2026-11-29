@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#183741">
+<meta name="description" content="Roll dice, fund research stations and explore AI work in harmonic analysis and partial differential equations in Fourier &amp; Fortune.">
+<title>Fourier &amp; Fortune | The research board game</title>
+<style>:root{color-scheme:light;--ink:#173139;--navy:#163541;--text:#24393c;--muted:#546766;--paper:#fbfaf4;--rule:#cdd3c8;--teal:#34766e;--gold:#f3c174;--cream:#f7f4e9;--p1:#226b68;--p2:#a74e38;--serif:"STIX Two Text",Georgia,"Times New Roman",serif;--sans:Inter,"Segoe UI",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding:16px}
+body{margin:0;color:var(--text);font:16px/1.45 var(--sans);background-color:#eff1ea;background-image:radial-gradient(rgba(44,70,60,.09) .58px,transparent .75px);background-size:5px 5px}
+button,a,input{font:inherit}
+button{color:inherit;cursor:pointer}
+button{border:0;background:transparent}
+button:disabled{cursor:default}
+button,a,input{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,ol:focus-visible{outline:3px solid #cb761c;outline-offset:3px}
+canvas{display:block}
+a{color:#22665d}
+button,button *,a,a *{-webkit-tap-highlight-color:transparent}
+.mast{background:#fbfaf5;border-bottom:1px solid #c9cfc4}
+.top-inner,.table-area{width:min(1440px,100%);padding-inline:clamp(20px,3.65vw,64px);margin:auto}
+.top-inner{height:75px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--navy);font:600 clamp(1.28rem,2.05vw,1.83rem)/1 var(--serif);letter-spacing:-.055em;white-space:nowrap}
+.brand i{font-weight:400}
+.brand-mark{display:grid;place-items:center;width:38px;height:38px;background:var(--navy);color:#e8c68c;border-radius:9px;box-shadow:inset 0 0 0 1px #284956}
+.brand-mark canvas{width:29px;height:29px}
+nav{display:flex;gap:clamp(9px,1.6vw,25px);align-items:center}
+.nav-btn,.quiet-btn,.source-link,.atlas-back,.download-link,.text-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:650}
+.nav-btn{min-height:39px;padding:4px 2px;font-size:.91rem;color:#314747}
+.nav-btn canvas,.quiet-btn canvas,.source-link canvas,.atlas-back canvas,.download-link canvas,.text-btn canvas,.btn canvas{width:18px;height:18px;flex:none}
+.nav-btn:hover,.text-btn:hover,.atlas-back:hover{color:#27796e}
+.new-btn{border:1px solid #b8c3b8;border-radius:7px;padding:5px 14px;background:#f5f6ee}
+.new-btn:hover{background:#e9efe4}
+.table-area{padding-top:22px;padding-bottom:26px}
+.table-heading,.table-heading-title,.roundtag,.panel-heading,.turn-kicker,.profile-top,.ledger-identity,.legend,.atlas-tag,.source-meta,.card-stats,.dock-ident{display:flex;align-items:center}
+.table-heading{justify-content:space-between;margin-bottom:17px;gap:16px}
+.table-heading-title{gap:13px;flex-wrap:wrap}
+.table-heading h2,.panel-heading h2,.turn-panel h2,dialog h2,dialog h3{font-family:var(--serif);letter-spacing:-.035em}
+.table-heading h2{margin:0;font-size:clamp(1.7rem,2.25vw,2.05rem);line-height:1.15;font-weight:600;color:var(--ink)}
+.mode{font-size:.78rem;line-height:1.2;font-weight:650;padding:5px 10px;border:1px solid #bac8b9;color:#385c50;background:#e2ebdf;border-radius:100px}
+.roundtag{gap:8px;font-size:.88rem;font-weight:650;color:#3b504e}
+.round-icon{display:inline-block;width:16px;height:16px;border-radius:50%;background:conic-gradient(#41756a var(--angle,30deg),#d6ded2 0);mask:radial-gradient(circle,transparent 42%,black 46%);-webkit-mask:radial-gradient(circle,transparent 42%,black 46%)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(286px,25.4vw,365px);align-items:start;gap:clamp(16px,1.8vw,30px)}
+.board-panel{min-width:0}
+.board-frame{background:#1e3d43;border:1px solid #142f37;border-radius:13px;padding:7px;box-shadow:0 3px 0 #102d32,0 10px 24px rgba(23,49,47,.12);position:relative}
+.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));aspect-ratio:1.36;gap:1.3px;overflow:hidden;border:1.5px solid #a8b099;border-radius:7px;background:#778b83;isolation:isolate;position:relative}
+.tile{position:relative;isolation:isolate;display:flex;flex-flow:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:0;padding:7px 4px 6px;background:#f7f5e9;color:var(--ink);text-align:center;line-height:1.08;overflow:hidden}
+.tile:before{content:"";position:absolute;background:var(--band,transparent);z-index:0;pointer-events:none}
+.tile.edge-top:before{inset:auto 0 0;height:6px}
+.tile.edge-bottom:before{inset:0 0 auto;height:6px}
+.tile.edge-left:before{inset:0 0 0 auto;width:6px}
+.tile.edge-right:before{inset:0 auto 0 0;width:6px}
+.tile.edge-left{padding-right:8px}
+.tile.edge-right{padding-left:8px}
+.tile.station:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(124,134,100,.04))}
+.tile:hover{background:#fffdf3;box-shadow:inset 0 0 0 2px var(--focus,#718b7c);z-index:2}
+.tile:focus-visible{outline:0;box-shadow:inset 0 0 0 3px #a36321;z-index:3}
+.tile .art{width:clamp(38px,4.1vw,66px);height:clamp(25px,2.6vw,42px);color:var(--art,#3d5b59);flex:none}
+.tile-name{display:block;max-width:100%;font-weight:720;font-size:clamp(.77rem,1.08vw,1.02rem);letter-spacing:-.033em;text-wrap:balance;line-height:1.07}
+.tile-short{display:none}
+.tile-meta{font:500 clamp(.68rem,.88vw,.82rem)/1.15 var(--mono);color:#4c615b;margin-top:2px}
+.tile.special{background:#e3e8d9}
+.tile.special .tile-name{font-family:var(--serif);font-weight:700;font-size:clamp(.89rem,1.25vw,1.17rem)}
+.tile.chance{background:#f1e2bd;--art:#84652d}
+.tile.review{background:#e6e6d8;--art:#536657}
+.tile.grant{background:#cbded3;--art:#315f54}
+.tile.symposium{background:#d6dcd9;--art:#405e62}
+.tile.compute{background:#ddd9e5;--art:#685778}
+.tile.start{background:#f4d5a5;--art:#825220}
+.tile.start .tile-name{font:700 clamp(1.25rem,1.9vw,1.75rem)/.98 var(--serif);text-transform:uppercase;letter-spacing:.045em}
+.tile.start .tile-meta{color:#694e30}
+.tile:hover.special{filter:brightness(1.035)}
+.tile.occupied{box-shadow:inset 0 0 0 2px #325e5d}
+.tile.occupied:before{opacity:.86}
+.tokens{position:absolute;right:5px;top:4px;display:flex;gap:1px;align-items:center;z-index:2;pointer-events:none}
+.pawn{display:inline-grid;place-items:center;font:italic 700 16px/1 var(--serif);width:21px;height:21px;border-radius:50%;border:1.3px solid #fffbde;background:var(--p1);color:#fff8dd;box-shadow:0 1px 1.8px #293d3b;flex:none}
+.pawn.p1{background:var(--p2);border-radius:6px;font-size:14px;font-style:normal}
+.owner{position:absolute;left:4px;top:4px;height:16px;min-width:16px;padding:0 3px;display:inline-grid;place-items:center;font:700 12px/1 var(--serif);border-radius:3px;color:white;background:var(--p1);z-index:2}
+.owner.p1{background:var(--p2)}
+.cover{grid-column:2 / 6;grid-row:2 / 6;position:relative;overflow:hidden;isolation:isolate;background:#173944;color:#fbf0cf;box-shadow:inset 0 0 0 2px #a6b69b}
+.cover:after{content:"";position:absolute;inset:7px;border:1px solid #b6c6a54d;pointer-events:none;z-index:1}
+#waveArt{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.cover-heading{position:absolute;left:6.5%;top:9%;right:6%;pointer-events:none}
+.cover h1{font:500 clamp(3.35rem,5.3vw,5.6rem)/.85 var(--serif);letter-spacing:-.055em;margin:0;color:#fff1ce;text-shadow:0 1px 5px #17343a4d}
+.cover h1 i{font-weight:400;color:#ecc68a}
+.cover p{color:#e7ecdb;font-size:clamp(.84rem,1.12vw,1.08rem);font-weight:500;margin:clamp(10px,1.35vw,22px) 0 0;line-height:1.38;letter-spacing:.01em;text-shadow:0 1px 3px #132e35}
+.dice-tray{position:absolute;bottom:9%;left:7%;display:flex;flex-flow:column;align-items:flex-start;gap:11px}
+.dice-pair{display:flex;gap:9px;align-items:center;padding:3px 2px;transform:rotate(-3deg)}
+.die{width:clamp(34px,3.35vw,58px);aspect-ratio:1;display:grid;grid-template:repeat(3,1fr) / repeat(3,1fr);gap:2px;padding:clamp(6px,.64vw,11px);border:1px solid #fcf2d3;border-radius:19%;background:linear-gradient(140deg,#fff9e5,#e7d6ac);box-shadow:inset 0 -3px 0 #d1c195,0 3px 0 #a89772,0 5px 7px #081f27a6}
+.die.d1{transform:rotate(-9deg)}
+.die.d2{transform:rotate(12deg) translateY(3px)}
+.die b{border-radius:50%;background:#24434a;aspect-ratio:1;align-self:center;justify-self:center;width:90%}
+#diceCaption{font:500 .76rem/1.1 var(--mono);color:#ecdfb9;letter-spacing:.01em}
+.dice-tray.rolling .d1{animation:tumble .26s linear infinite alternate}
+.dice-tray.rolling .d2{animation:tumble .22s linear infinite alternate-reverse}
+@keyframes tumble{0%{transform:translate(0,0) rotate(-14deg)}100%{transform:translate(2px,-7px) rotate(14deg)}}
+.legend{flex-wrap:wrap;gap:9px 19px;justify-content:center;margin:16px 0 0}
+.legend button{display:flex;align-items:center;gap:6px;padding:5px 0;color:#425653;font-size:.82rem;font-weight:600}
+.legend button:hover{text-decoration:underline}
+.swatch{display:inline-block;width:12px;height:9px;background:var(--sw);border-radius:2px;box-shadow:inset 0 0 0 1px #0002;flex:none}
+.sidebar{display:grid;gap:14px;min-width:0}
+.panel{background:var(--paper);border:1px solid #becabd;border-radius:11px;box-shadow:0 2px 3px #132e3210;overflow:hidden}
+.turn-panel{background:#193c43;color:#f8f2df;border-color:#173841;box-shadow:0 3px 0 #123038,0 6px 14px #17333a13;position:relative;scroll-margin:12px}
+.turn-panel:before{content:"";position:absolute;top:0;right:0;width:35%;height:70px;pointer-events:none;opacity:.15;background:repeating-linear-gradient(135deg,transparent 0 9px,#a3c3b7 9px 10px,transparent 10px 14px);mask-image:linear-gradient(225deg,black,transparent 74%);-webkit-mask-image:linear-gradient(225deg,black,transparent 74%)}
+#turnContent{padding:clamp(17px,1.58vw,25px)}
+.turn-kicker{justify-content:space-between;gap:8px;color:#d4dfd1;min-height:24px;margin-bottom:9px}
+.turn-kicker .who{display:flex;align-items:center;gap:8px;font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;font-weight:750}
+.turn-kicker .turn-num{font:500 .74rem/1.1 var(--mono);color:#d1d9c4}
+.turn-kicker .pawn{width:24px;height:24px;font-size:18px}
+.turn-kicker .p1{font-size:15px}
+.turn-panel h2{margin:0;font:500 clamp(1.7rem,2.35vw,2.2rem)/1.09 var(--serif);color:#fff2d0}
+.turn-panel p{margin:8px 0 0;color:#e0e7da;font-size:.945rem;line-height:1.42}
+.turn-actions{margin-top:17px;display:flex;flex-flow:column;gap:8px}
+.btn{border:1px solid transparent;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:720;font-size:.95rem;line-height:1.25;min-height:42px;padding:9px 12px;text-decoration:none;text-align:center}
+.primary{color:#293934;background:#f1c37d;border-color:#e9b96f;box-shadow:0 2px 0 #0d2e3290}
+.primary:hover{background:#ffda95}
+.secondary{color:#e6efdf;border-color:#6c8981;background:#22464c}
+.secondary:hover{background:#2b5356}
+.btn:disabled{opacity:.55}
+.btn small{font-weight:500;opacity:.85}
+.turn-links{display:flex;flex-wrap:wrap;align-items:center;gap:9px 16px;margin-top:11px}
+.text-btn{padding:2px 0;font-size:.825rem;color:#e9ddae;text-decoration:underline;text-underline-offset:3px}
+.turn-panel .text-btn:hover{color:white}
+.turn-choice{display:flex;align-items:center;gap:9px;text-align:left;justify-content:flex-start}
+.turn-choice b{font:600 .78rem/1.2 var(--mono);border:1px solid #759389;border-radius:4px;padding:2px 4px}
+.panel-heading{justify-content:space-between;padding:15px 17px 11px;gap:12px}
+.panel-heading h2{font-size:1.45rem;line-height:1.12;font-weight:600;margin:0;color:var(--ink)}
+.panel-heading canvas{width:19px;height:19px;color:#566e65}
+.prow{display:flex;width:100%;text-align:left;align-items:center;gap:10px;padding:11px 16px;border-top:1px solid #d9dfd2}
+.prow.active{background:#edf2e8}
+.prow.active.p2row{background:#f6ebe1}
+.prow .pawn{height:34px;width:34px;font-size:25px;box-shadow:inset 0 0 0 1.2px #ffffff61,0 1px 2px #132e3230;border-width:2px}
+.prow .pawn.p1{font-size:21px;border-radius:9px}
+.pinfo{min-width:0;flex:1}
+.pinfo strong,.budget strong{display:block;font-size:.97rem;line-height:1.2}
+.pinfo small,.budget small{display:block;font-size:.75rem;line-height:1.2;color:#50645d;margin-top:3px}
+.budget{text-align:right;min-width:max-content}
+.budget strong{font-size:1.05rem;font-variant-numeric:tabular-nums}
+.budget strong span{font-size:.72rem;color:#4c5f57}
+.history .panel-heading{padding-bottom:12px;border-bottom:1px solid #d9dfd2}
+.history ol{list-style:none;margin:0;padding:3px 16px 6px;max-height:177px;overflow:auto;scrollbar-width:thin;scrollbar-color:#bdc9bd transparent}
+.history li{display:grid;grid-template-columns:auto 1fr;gap:9px;align-items:baseline;padding:9px 0;font-size:.85rem;line-height:1.35}
+.history li+li{border-top:1px dashed #dce1d6}
+.history .log-round{color:#556a61;font:.7rem/1.2 var(--mono);white-space:nowrap}
+.computing{display:flex;align-items:center;gap:8px;margin-top:15px;font-size:.85rem;color:#d5e4d2}
+.computing i{height:8px;width:8px;background:var(--gold);border-radius:50%;animation:breathe .9s ease-in-out infinite alternate}
+@keyframes breathe{to{opacity:.3}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.mobile-dock{display:none}
+dialog{color:var(--ink);background:#fbfaf3;border:1px solid #9fac9e;border-radius:16px;box-shadow:0 24px 100px #10242c6b;width:min(620px,calc(100% - 24px));max-height:min(86dvh,890px);padding:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+dialog.atlas-wide{width:min(820px,calc(100% - 24px))}
+dialog::backdrop{background:#102a32a8;backdrop-filter:blur(3px)}
+.sheet-shell{padding:clamp(20px,3vw,33px)}
+.sheet-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:15px}
+.sheet-top .eyebrow,.turn-review-type,.atlas-tag{font:700 .76rem/1.3 var(--sans);text-transform:uppercase;letter-spacing:.085em;color:#48675b}
+.close{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid #c2ccbe;background:#f4f5eb;flex:none}
+.close:hover{background:#e6ecde}
+.close canvas{width:16px;height:16px}
+dialog h2{font-size:clamp(1.9rem,3.4vw,2.65rem);font-weight:600;line-height:1.06;margin:0 0 9px}
+dialog h3{font-size:1.32rem;line-height:1.14;margin:0 0 5px}
+dialog p{font-size:1rem;line-height:1.53;margin:0 0 14px}
+.lead{color:#4d625b}
+.sheet-rule{border-top:1px solid #d2dace;margin:20px 0}
+.filter-list{display:flex;gap:6px;flex-wrap:wrap;margin:17px 0}
+.filter-list button{border:1px solid #c2cebe;border-radius:100px;padding:6px 10px;font-size:.82rem;background:#f5f5eb;font-weight:600}
+.filter-list button[aria-pressed="true"]{background:#264c4d;color:#fff5dc;border-color:#264c4d}
+.atlas-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.atlas-card{display:flex;align-items:center;gap:11px;text-align:left;border-radius:7px;padding:11px;background:#f5f5eb;border:1px solid #cbd4c5}
+.atlas-card:hover{background:#fffdf1;border-color:#829c89}
+.atlas-icon,.detail-icon{display:grid;place-items:center;background:var(--tint);border-radius:6px;color:var(--art);flex:none}
+.atlas-icon{width:50px;height:43px}
+.atlas-icon canvas{width:41px;height:30px}
+.atlas-card strong{display:block;font:650 1.04rem/1.15 var(--sans);letter-spacing:-.025em}
+.atlas-card small{display:block;font-size:.76rem;color:#52675c;margin-top:3px;line-height:1.22}
+.atlas-back,.download-link,.source-link{color:#2d6558;font-weight:650;text-decoration:underline;text-underline-offset:3px;font-size:.9rem}
+.atlas-back{padding:0}
+.atlas-back canvas{width:14px;height:14px}
+.detail-hero{display:flex;align-items:center;gap:16px;margin:4px 0 16px}
+.detail-hero h2{margin:4px 0}
+.detail-icon{height:70px;width:82px}
+.detail-icon canvas{width:67px;height:52px}
+.atlas-tag{gap:6px;color:#52685b}
+.card-stats{flex-wrap:wrap;gap:8px;margin:13px 0 15px}
+.card-stats span,.source-badge{background:#eaf0e3;border:1px solid #c2cfb9;border-radius:4px;padding:4px 8px;font-size:.8rem;color:#3a564c;font-weight:600}
+.source-meta{gap:8px;flex-wrap:wrap;margin:16px 0 8px;color:#50635b;font-size:.84rem}
+.source-badge{background:#e5e6ed;border-color:#c8cbd5;color:#52546b}
+.source-badge.numerical{background:#f2e1d2;border-color:#dfc5b2;color:#7f523e}
+.source-link{line-height:1.4;text-align:left;justify-content:flex-start}
+.source-link canvas{width:14px;height:14px}
+.detail-section{margin:16px 0}
+.detail-section p{margin-bottom:5px}
+.rules-list{list-style:none;margin:19px 0;padding:0;display:grid;gap:15px}
+.rules-list li{display:flex;align-items:flex-start;gap:12px}
+.rule-num{display:inline-grid;place-items:center;width:25px;height:25px;border:1px solid #b4c6b2;border-radius:50%;font:600 .8rem/1 var(--mono);flex:none;color:#386455;background:#e9eee0}
+.rules-list strong{display:block;line-height:1.35}
+.rules-list p{color:#435b53;margin:3px 0 0;font-size:.93rem}
+.modal-footer{margin-top:15px;border-top:1px solid #cbd4c7;padding-top:15px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.download-link{display:inline-flex}
+fieldset{padding:0;border:0;margin:20px 0 14px}
+fieldset legend{font-weight:700;margin-bottom:8px}
+.radio-row{display:flex;gap:7px;flex-wrap:wrap}
+.radio-row label{position:relative;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:10px 13px;border:1px solid #bac9bb;border-radius:6px;background:#f3f4e9;font-size:.94rem}
+.radio-row label:has(input:checked){border-color:#347769;background:#e0ebda}
+.radio-row input{accent-color:#27665d;margin:0}
+.modal-primary{background:#234e4e;color:white;box-shadow:none;border-color:#234e4e}
+.modal-primary:hover{background:#306462}
+.game-note{font-size:.89rem;color:#59695f}
+.summary-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem}
+.summary-table th,.summary-table td{border-bottom:1px solid #d3dccf;padding:8px 4px;text-align:right}
+.summary-table th:first-child{text-align:left}
+.summary-table tfoot{font-weight:700}
+@media(min-width:1550px){.board{aspect-ratio:1.38}}
+@media(max-width:1080px) and (min-width:821px){.top-inner,.table-area{padding-inline:23px}.layout{grid-template-columns:minmax(0,1fr) 265px;gap:15px}.board{aspect-ratio:1.16}.turn-panel p{font-size:.9rem}.tile-name{font-size:.78rem}.tile.special .tile-name{font-size:.87rem}.cover h1{font-size:clamp(3.2rem,5.6vw,4.1rem)}.legend{gap:5px 10px}.legend button{font-size:.73rem}.sidebar{gap:10px}}
+@media(max-width:820px){.top-inner{height:64px}.layout{grid-template-columns:1fr}.table-area{padding-top:18px}.board{aspect-ratio:1.37}.sidebar{grid-template-columns:1fr 1fr;align-items:start}.history{grid-column:1 / -1}.cover h1{font-size:clamp(3.6rem,8.6vw,5rem)}.tile-name{font-size:clamp(.76rem,1.85vw,.98rem)}.tile .art{width:7.3vw;height:4.8vw;max-width:62px;max-height:40px}.tile-meta{font-size:.72rem}.tile.special .tile-name{font-size:clamp(.84rem,2.15vw,1.02rem)}.tile.start .tile-name{font-size:1.4rem}.cover p{font-size:clamp(.8rem,1.7vw,1rem)}.die{width:clamp(34px,6vw,51px)}.legend{margin:12px 0 2px}.turn-panel h2{font-size:1.85rem}.history ol{max-height:130px}}
+@media(max-width:620px){.top-inner,.table-area{padding-inline:12px}.top-inner{height:58px;gap:8px}.brand{font-size:1.28rem;gap:6px}.brand-mark{height:29px;width:29px;border-radius:6px}.brand-mark canvas{height:23px;width:23px}nav{gap:5px}.nav-btn{width:36px;height:36px;min-height:36px;padding:0;border-radius:6px}.nav-btn canvas{width:18px;height:18px}.nav-btn span{position:absolute;width:1px;height:1px;padding:0;clip:rect(0,0,0,0);overflow:hidden}.table-area{padding-top:14px;padding-bottom:90px}.table-heading{margin-bottom:10px;gap:6px}.table-heading-title{gap:7px}.table-heading h2{font-size:1.5rem}.mode{font-size:.66rem;padding:4px 7px}.roundtag{font-size:.77rem;gap:5px}.round-icon{width:14px;height:14px}.board-frame{padding:4px;border-radius:8px}.board{aspect-ratio:1.03;gap:1px;border-width:1px;border-radius:4px}.tile{padding:5px 2px 4px;gap:1px}.tile .art{width:35px;height:22px}.tile-name{font-size:.7rem;line-height:1.1}.tile.special .tile-name{font-size:.76rem}.tile .tile-long{display:none}.tile .tile-short{display:block;white-space:nowrap}.tile.start .tile-name{font-size:1rem;letter-spacing:.005em}.tile-meta{font-size:.61rem;margin-top:1px}.tile.edge-left:before,.tile.edge-right:before{width:3px}.tile.edge-top:before,.tile.edge-bottom:before{height:3px}.tile.edge-left{padding-right:5px}.tile.edge-right{padding-left:5px}.tile.special .tile-meta{display:none}.tokens{right:2px;top:2px;gap:0}.tokens .pawn{width:14px;height:14px;font-size:11px;border-width:1px}.tokens .pawn.p1{font-size:9px;border-radius:4px}.owner{left:2px;top:2px;font-size:9px;min-width:11px;height:12px;padding:0 2px}.cover:after{inset:4px}.cover h1{font-size:clamp(2.5rem,8.6vw,3.45rem);line-height:.87}.cover p{font-size:clamp(.65rem,2.05vw,.85rem);line-height:1.25;margin-top:9px}.dice-tray{gap:6px;bottom:9%}.dice-pair{gap:6px;padding:2px}.die{width:clamp(23px,6.1vw,34px);padding:4px;gap:1px;box-shadow:inset 0 -1px 0 #d1c195,0 2px 0 #a89772,0 3px 4px #081f27a6}#diceCaption{font-size:.59rem}.legend{display:grid;grid-template-columns:repeat(2,max-content);gap:1px 16px;justify-content:center;margin:9px 0 0}.legend button{font-size:.68rem;gap:4px;padding:4px 0}.swatch{width:9px;height:7px}.layout{gap:12px}.sidebar{grid-template-columns:1fr;gap:11px}.history{grid-column:auto}.panel-heading{padding:13px 16px 10px}.turn-actions{margin-top:13px}.prow{padding:9px 16px}.mobile-dock{display:flex;position:fixed;z-index:4;bottom:0;left:0;right:0;min-height:56px;padding:6px 12px max(6px,env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:10px;background:#fbfaf4f5;border-top:1px solid #bccbbe;box-shadow:0 -3px 12px #263f3b18}.dock-ident{gap:7px;font-size:.84rem;font-weight:650}.dock-ident small{display:block;font-weight:500;font-size:.74rem;color:#52645e}.mobile-dock .btn{min-height:36px;padding:7px 13px;font-size:.85rem}.atlas-grid{grid-template-columns:1fr}.atlas-card{padding:8px 11px}.detail-icon{width:58px;height:57px}.detail-icon canvas{width:49px;height:40px}.detail-hero{gap:10px}.sheet-shell{padding:17px}.source-link{font-size:.84rem}.cover-heading{left:7%;top:9%}}
+@media(max-width:365px){.top-inner,.table-area{padding-inline:8px}.board{aspect-ratio:.94}.tile-name{font-size:.62rem}.tile .art{width:31px;height:22px}.turn-panel h2{font-size:1.65rem}.cover h1{font-size:2.35rem}.brand{font-size:1.16rem}.nav-btn{width:32px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="top-inner">
+  <div class="brand"><span class="brand-mark"><canvas data-icon="logo" aria-hidden="true"></canvas></span><span>Fourier <i>&amp;</i> Fortune</span></div>
+  <nav aria-label="Game tools">
+    <button class="nav-btn" data-action="atlas"><canvas data-icon="book" aria-hidden="true"></canvas><span>Research atlas</span></button>
+    <button class="nav-btn" data-action="rules"><canvas data-icon="help" aria-hidden="true"></canvas><span>How to play</span></button>
+    <button class="nav-btn new-btn" data-action="new"><canvas data-icon="reset" aria-hidden="true"></canvas><span>New game</span></button>
+  </nav>
+</div></header>
+<main class="table-area">
+  <div class="table-heading"><div class="table-heading-title"><h2>Game board</h2><span class="mode" id="modeTag">Solo play</span></div>
+    <div class="roundtag" aria-label="Game progress"><span class="round-icon" aria-hidden="true"></span><span id="roundTag">Round 1 of 12</span></div>
+  </div>
+  <div class="layout">
+    <section class="board-panel" aria-label="Twenty-space game board">
+      <div class="board-frame"><div class="board" id="board">
+        <div class="cover">
+          <canvas id="waveArt" aria-hidden="true"></canvas>
+          <div class="cover-heading"><h1>Fourier<br><span><i>&amp;</i> Fortune</span></h1>
+            <p>AI in harmonic analysis<br>and partial differential equations</p>
+          </div>
+          <div class="dice-tray" id="diceTray" role="img" aria-label="Two dice ready to roll"><div class="dice-pair" aria-hidden="true"><div class="die d1" id="die0"></div><div class="die d2" id="die1"></div></div><span id="diceCaption" aria-hidden="true">Ready to roll</span></div>
+        </div>
+      </div></div>
+      <div class="legend" id="legend" aria-label="Research districts"></div>
+    </section>
+    <aside class="sidebar" aria-label="Game controls and accounts">
+      <section class="turn-panel panel" id="turnPanel" tabindex="-1" aria-label="Turn desk"><div id="turnContent"></div></section>
+      <section class="panel ledger"><div class="panel-heading"><h2>Research labs</h2><canvas data-icon="users" aria-hidden="true"></canvas></div><div id="labs"></div></section>
+      <section class="panel history"><div class="panel-heading"><h2>Field notes</h2><canvas data-icon="log" aria-hidden="true"></canvas></div><ol id="log" aria-label="Recent game activity" tabindex="0"></ol></section>
+    </aside>
+  </div>
+</main>
+<div class="mobile-dock" id="mobileDock"></div>
+<dialog id="sheet" aria-labelledby="sheetTitle"><div id="sheetBody"></div></dialog>
+<div class="sr-only" id="announcement" role="status" aria-live="polite" aria-atomic="true"></div>
+<noscript><p>This game needs JavaScript enabled to roll the dice and move the lab tokens.</p></noscript>
+<script>'use strict';
+(() => {
+// Research cards. Each link leads to the work summarized on the card.
+const GROUPS = {
+  integrals: {name: 'Singular integrals', color: '#55a79a', ink: '#28675f', tint: '#d9e9df'},
+  geometry:  {name: 'Fourier geometry', color: '#dcaa56', ink: '#79551e', tint: '#f4e5c5'},
+  waves:     {name: 'Waves & heat', color: '#aa96bc', ink: '#665275', tint: '#e7dfee'},
+  fluids:    {name: 'Fluid dynamics', color: '#d7866f', ink: '#944e3d', tint: '#f4dfd4'}
+};
+const MANUSCRIPTS = 'https://github.com/openai/math/blob/main/preprints/';
+const OPENAI_ROLE = 'An internal OpenAI model produced the mathematical manuscript in the openai/math collection.';
+const FLUID_SOURCE = {title: 'Discovery of Unstable Singularities', url: 'https://arxiv.org/abs/2509.14185'};
+function paper(title, path) { return {title, url: MANUSCRIPTS + path}; }
+const RESEARCH = {
+  dyadic: {
+    name:'Dyadic Triangle', group:'integrals', price:90, fee:22,
+    topic:'A scale-independent Hilbert form bound',
+    brief:'Double the number of scales. Must your estimate get worse?',
+    result:'For three real L³ inputs, the preprint bounds the sum of the absolute local contributions by 40 times the product of their norms. The same constant works for every finite selection of dyadic scales.',
+    source:paper('An L³ bound for the dyadic triangular Hilbert form','An-L3-bound-for-the-dyadic-triangular-Hilbert-form-October-5-2026/dyadic-triangular-hilbert.pdf'),
+    question:'You add ten more dyadic scales. What happens to the constant 40 in the reported bound?',
+    choices:['It still works.','It must increase to 50.','It is squared at each scale.'],
+    why:'The bound is uniform over finite sets of scales. Their number never enters the constant.'
+  },
+  trilinear: {
+    name:'Trilinear Hilbert', group:'integrals', price:110, fee:28,
+    topic:'Three slopes on the real line',
+    brief:'Three signals slide past one another at speeds 1, 2 and 3.',
+    result:'The preprint reports an L¹ bound for the principal-value integral of f(x−t)g(x−2t)h(x−3t)/t when all three inputs belong to L³ on the real line.',
+    source:paper('An L³ bound for the trilinear Hilbert transform','An-L3-bound-for-the-trilinear-Hilbert-transform-October-5-2026/paper.pdf'),
+    question:'Three L³ signals enter the fixed-slope estimate. Which space controls the output?',
+    choices:['L¹ on the line','L² on the plane','L∞ on the circle'],
+    why:'The reported target is L¹. The scaling relation is ⅓ + ⅓ + ⅓ = 1.'
+  },
+  lipschitz: {
+    name:'Lipschitz Fields', group:'integrals', price:130, fee:34,
+    topic:'A Hilbert transform that follows a direction field',
+    brief:'At each point, a planar vector field picks the direction of integration.',
+    result:'For a Lipschitz unit vector field in the plane, the preprint obtains a uniform L² estimate over short line segments. Their maximum length is proportional to the reciprocal of the field’s Lipschitz seminorm.',
+    source:paper('A uniform Hilbert transform estimate for Lipschitz directions','A-uniform-Hilbert-transform-estimate-for-Lipschitz-directions-September-25-2026/main.pdf'),
+    question:'The field changes direction twice as fast, doubling its Lipschitz seminorm. How does the allowed length change?',
+    choices:['It is halved.','It doubles.','It stays fixed.'],
+    why:'The allowed integration length is inversely proportional to the Lipschitz seminorm.'
+  },
+  kakeya: {
+    name:'Kakeya Tubes', group:'geometry', price:100, fee:25,
+    topic:'A maximal estimate for thin tubes in 3D',
+    brief:'Point a thin tube in each direction, then choose its most favorable position.',
+    result:'For unit-length tubes of radius δ in three dimensions, the preprint gives an L³ maximal bound with loss at most Cε δ⁻ᵋ for every ε > 0. The output is a function of the tube direction.',
+    source:paper('The Kakeya maximal conjecture in three dimensions','The-Kakeya-maximal-conjecture-in-three-dimensions-September-23-2026/paper.pdf'),
+    question:'Once you fix the direction, what can you still vary in the Kakeya maximal average?',
+    choices:['The position of the tube','The dimension of the space','The radius independently at every point'],
+    why:'With direction, length and radius fixed, the maximal operator takes a supremum over placements of the tube.'
+  },
+  extension: {
+    name:'Fourier Extension', group:'geometry', price:120, fee:30,
+    topic:'Extending waves from a curved surface',
+    brief:'A density on a curved surface produces a wave throughout three-dimensional space.',
+    result:'For a smooth compact surface of positive curvature in ℝ³, the preprint gives a diagonal Lᵖ-to-Lᵖ extension estimate throughout 3 < p < ∞, allowing a smooth boundary.',
+    source:paper('Diagonal Fourier extension for positively curved surfaces in three dimensions','Diagonal-Fourier-extension-for-positively-curved-surfaces-in-three-dimensions-September-24-2026/Diagonal-Fourier-extension-for-positively-curved-surfaces-in-three-dimensions-September-24-2026.pdf'),
+    question:'Which exponent lies inside the reported diagonal extension range in three dimensions?',
+    choices:['p = 4','p = 3','p = 2'],
+    why:'The reported range is strictly above 3 and below infinity. Of these three choices, only 4 lies inside.'
+  },
+  bochner: {
+    name:'Bochner–Riesz', group:'geometry', price:140, fee:36,
+    topic:'Softening the edge of a frequency ball',
+    brief:'A positive-order weight tapers Fourier frequencies near the edge of a ball.',
+    result:'At p = 3 in three dimensions, the preprint gives L³ boundedness for every positive Bochner–Riesz order. Increasing the order makes the cutoff gentler.',
+    source:paper('Bochner–Riesz multipliers in three dimensions','Bochner-Riesz-Multipliers-in-Three-Dimensions-September-24-2026/Bochner-Riesz-Multipliers-in-Three-Dimensions-September-24-2026.pdf'),
+    question:'At p = 3 in this three-dimensional result, which orders are covered?',
+    choices:['Every positive order','Only integer orders','Only order zero'],
+    why:'Any δ > 0 qualifies, however small. The sharp ball cutoff corresponds to δ = 0.'
+  },
+  wave: {
+    name:'Wave Smoothing', group:'waves', price:110, fee:28,
+    topic:'Regularity gained by averaging in time',
+    brief:'A wave seen over a time interval can behave better than a single snapshot.',
+    result:'The preprint reports Sogge’s Euclidean local smoothing estimate in every spatial dimension n ≥ 2, with an arbitrarily small loss above the critical Sobolev regularity.',
+    source:paper('Local smoothing for the Euclidean wave equation','Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/paper.pdf'),
+    question:'Which measurement captures the local smoothing gain for the wave equation?',
+    choices:['A space-time norm on a time interval','One spatial snapshot at a fixed time','The value at a single spatial point'],
+    why:'Local smoothing measures the evolution over a time interval. Time integration can recover regularity lost by fixed-time bounds.'
+  },
+  schrodinger: {
+    name:'Schrödinger Limit', group:'waves', price:130, fee:34,
+    topic:'Recovering the initial wave in the plane',
+    brief:'Zoom in on the instant a quantum wave begins to evolve.',
+    result:'For planar initial data in H¹ᐟ³, the preprint obtains almost-everywhere convergence of the free Schrödinger evolution to the initial data as t ↓ 0. The paper takes a Gaussian regularization limit to define the evolution.',
+    source:paper('Endpoint convergence for the planar Schrödinger equation','Endpoint-convergence-for-the-planar-Schrodinger-equation-September-24-2026/paper.pdf'),
+    question:'In the planar endpoint claim, where does the wave return to its initial value as t ↓ 0?',
+    choices:['At almost every spatial point','Uniformly at every spatial point','Only on the spatial boundary'],
+    why:'The conclusion allows an exceptional set of area zero. It concerns pointwise convergence almost everywhere.'
+  },
+  heat: {
+    name:'Heat Hot Spots', group:'waves', price:150, fee:38,
+    topic:'Extrema of the first nonconstant heat mode',
+    brief:'Where can the hottest and coldest points of an insulated drum lie?',
+    result:'On a smooth, bounded, simply connected planar domain, the preprint places every maximum and minimum of a nonzero first positive Neumann eigenfunction on the boundary. It also rules out interior critical points for this mode.',
+    source:paper('Strict hot spots and absence of interior critical points on smooth simply connected planar domains','Strict-hot-spots-and-absence-of-interior-critical-points-on-smooth-simply-connected-planar-domains-September-24-2026/main.pdf'),
+    question:'For the first positive Neumann mode in this planar domain, where does the paper place all global extrema?',
+    choices:['On the boundary','At the geometric center','On any closed interior curve'],
+    why:'A global extremum in the interior would be a critical point. The claimed strict hot-spots result excludes these.'
+  },
+  porous: {
+    name:'Porous Flow', group:'fluids', price:120, fee:30,
+    topic:'Learning candidate blow-up profiles',
+    brief:'A neural network searches for a flow pattern that repeats as space and time are rescaled.',
+    result:'For incompressible porous media, Wang and collaborators report numerical profiles for a stable singularity and several unstable ones. They evaluate how closely each learned profile satisfies the rescaled equations.',
+    role:'The researchers designed and trained physics-informed neural networks, then refined candidate profiles with high-precision optimization.',
+    source:FLUID_SOURCE, year:2025,
+    question:'A trained profile has a tiny equation residual. What has the team obtained at this stage?',
+    choices:['A numerical candidate for rigorous validation','An existence proof from the residual alone','A regularity theorem for every fluid'],
+    why:'A small residual measures the defect in the equation. A proof also needs estimates that put an exact solution near the candidate.'
+  },
+  euler: {
+    name:'Euler at a Wall', group:'fluids', price:140, fee:36,
+    topic:'Unstable profiles near a fluid boundary',
+    brief:'A wall changes the geometry in which a fluid can concentrate.',
+    result:'Wang and collaborators numerically identify unstable self-similar profiles in the Boussinesq description of axisymmetric three-dimensional Euler flow near a cylindrical wall. The boundary geometry is part of the model.',
+    role:'The team encoded the rescaled equations in neural-network training and used numerical refinement to resolve unstable profiles.',
+    source:FLUID_SOURCE, year:2025,
+    question:'Which geometric feature belongs to the Euler setting studied in this numerical work?',
+    choices:['A solid boundary','A boundary-free periodic universe','A one-dimensional circle'],
+    why:'These candidates concern the near-wall setting. The wall enters the reduction and matters to the interpretation.'
+  },
+  computer: {
+    name:'Flow Computer', group:'fluids', price:160, fee:40,
+    topic:'Encoding a computation in a forced fluid',
+    brief:'Can the path of one particle tell you whether a computer program halts?',
+    result:'In a forced viscous flow on a flat three-torus, the preprint encodes a program into a smooth external force. A designated particle reaches a prescribed open region exactly when the program halts.',
+    source:paper('A fixed particle test for computation in a forced viscous flow','A-Fixed-Particle-Test-for-Computation-in-a-Forced-Viscous-Flow-September-27-2026/manuscript.pdf'),
+    question:'Which observation serves as the signal that the encoded program has halted?',
+    choices:['A marked particle enters a target region.','The fluid viscosity becomes zero.','The velocity becomes infinite.'],
+    why:'The construction uses particle reachability as its detector, with fixed positive viscosity.'
+  }
+};
+function station(id) { return {kind:'station', id, name:RESEARCH[id].name}; }
+const TRACK = [
+  {kind:'start',name:'Start',tag:'Collect 100',icon:'start'},
+  station('dyadic'),station('trilinear'),
+  {kind:'review',name:'Peer Review',tag:'Review card',icon:'review'},
+  station('lipschitz'),
+  {kind:'grant',name:'Travel Grant',tag:'+55 credits',icon:'grant'},
+  station('kakeya'),
+  {kind:'chance',name:'Chance',tag:'Draw a card',icon:'chance'},
+  station('extension'),station('bochner'),
+  {kind:'symposium',name:'Symposium',tag:'Review for 60',icon:'symposium'},
+  station('wave'),station('schrodinger'),
+  {kind:'review',name:'Peer Review',tag:'Review card',icon:'review'},
+  station('heat'),
+  {kind:'compute',name:'Compute Time',tag:'Pay 40',icon:'compute'},
+  station('porous'),
+  {kind:'chance',name:'Chance',tag:'Draw a card',icon:'chance'},
+  station('euler'),station('computer')
+];
+const EVENTS = [
+  {title:'An invitation to speak',body:'A seminar host covers your visit and sends an honorarium.',amount:55},
+  {title:'Unused GPU hours',body:'A collaborator returns part of your compute allocation.',amount:40},
+  {title:'Conference registration',body:'Your early-bird registration fee comes due.',amount:-30},
+  {title:'A longer simulation',body:'Resolving a steep gradient takes another night of compute.',amount:-35},
+  {title:'A shared data set',body:'Two labs reuse your test data and contribute to your travel fund.',amount:45},
+  {title:'A seed grant',body:'A small grant funds your next experiment.',amount:65},
+  {title:'An extra referee report',body:'The journal asks for an independent run of the numerical example.',amount:-25},
+  {title:'A canceled booking',body:'A workshop refunds the deposit on your room.',amount:30}
+];
+
+// State transitions are synchronous. The visual dice and walking animation replay a settled move.
+const LABS = ['Fourier Lab','Euler Lab'];
+const STARTING_FUNDS = 450;
+const LAP_GRANT = 100;
+const UPGRADE_COST = 60;
+const DISTRICT_BONUS = 90;
+const ROUNDS = [8,12,16];
+const KEY = 'fourier-fortune.table.v1';
+const shuffle = items => {
+  const a = items.slice();
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+};
+function beginGame(mode='solo',limit=12){
+  return {
+    version:1, mode, limit, round:1, turn:0, phase:'ready',
+    labs:LABS.map(()=>({cash:STARTING_FUNDS,pos:0})), portfolio:{},
+    dice:null, report:null, quiz:null, reviewed:false, result:null,
+    quizDeck:[], eventDeck:[], log:[{round:1,lab:null,text:'Both labs received 450 credits in seed funding.'}]
+  };
+}
+function loadTable(){
+  try {
+    const t=JSON.parse(localStorage.getItem(KEY));
+    if(t && t.version===1 && ['solo','local'].includes(t.mode) && ROUNDS.includes(t.limit) &&
+       ['ready','site','draw','quiz','answer','done','over'].includes(t.phase) &&
+       (t.turn===0 || t.turn===1) && Number.isInteger(t.round) && t.round>=1 && t.round<=t.limit &&
+       Array.isArray(t.labs) && t.labs.length===2 && t.labs.every(l=>Number.isFinite(l.cash)&&Number.isInteger(l.pos)&&TRACK[l.pos]) &&
+       t.portfolio && typeof t.portfolio==='object' && Object.entries(t.portfolio).every(([i,p])=>TRACK[i]?.kind==='station' && p && [0,1].includes(p.owner) && [1,2].includes(p.level)) &&
+       Array.isArray(t.log) && Array.isArray(t.eventDeck) && Array.isArray(t.quizDeck) &&
+       (!['quiz','answer'].includes(t.phase) || (RESEARCH[t.quiz?.id] && Array.isArray(t.quiz.order))) &&
+       (t.phase!=='over'||t.result)) return t;
+  } catch {}
+  return beginGame();
+}
+function saveTable(t){ try {localStorage.setItem(KEY,JSON.stringify(t));} catch {} }
+function isComputer(t){return t.mode==='solo' && t.turn===1 && t.phase!=='over';}
+function note(t,text,lab=t.turn){t.log.unshift({round:t.round,lab,text});if(t.log.length>140)t.log.pop();}
+function owned(t,idx){return Object.entries(t.portfolio).filter(([,p])=>p.owner===idx);}
+function fullDistrict(t,idx,group){
+  return TRACK.every((tile,i)=>tile.kind!=='station'||RESEARCH[tile.id].group!==group||t.portfolio[i]?.owner===idx);
+}
+function districts(t,idx){return Object.keys(GROUPS).filter(g=>fullDistrict(t,idx,g));}
+function feeAt(t,at){
+  const tile=TRACK[at],card=RESEARCH[tile.id],p=t.portfolio[at];
+  return card.fee*(p?.level===2?2:1)*(p&&fullDistrict(t,p.owner,card.group)?2:1);
+}
+function assets(t,idx){return owned(t,idx).reduce((v,[i,p])=>v+RESEARCH[TRACK[i].id].price+(p.level===2?UPGRADE_COST:0),0);}
+function worth(t,idx){return t.labs[idx].cash+assets(t,idx)+districts(t,idx).length*DISTRICT_BONUS;}
+function endGame(t,bankrupt=null){
+  t.phase='over';
+  const a=worth(t,0),b=worth(t,1);
+  t.result={bankrupt,winner:bankrupt!==null?1-bankrupt:(a===b?null:a>b?0:1)};
+  note(t,bankrupt===null?'The final accounts are in.':LABS[bankrupt]+' could not cover a required payment.',null);
+}
+function settle(t,title,body){t.phase='done';t.report={title,body};}
+function pay(t,amount,recipient=null){
+  const lab=t.labs[t.turn],available=lab.cash,paid=Math.min(available,amount);
+  lab.cash-=paid;
+  if(recipient!==null)t.labs[recipient].cash+=paid;
+  if(available<amount){endGame(t,t.turn);return false;}
+  return true;
+}
+function takeFromDeck(t,field,values){
+  if(!t[field].length)t[field]=shuffle(values);
+  return t[field].pop();
+}
+function startQuiz(t){
+  const square=TRACK[t.labs[t.turn].pos];
+  const onSite=t.phase==='site';
+  if(onSite && t.reviewed)return;
+  if(!onSite && !['review','symposium'].includes(square.kind))return;
+  const id=onSite?square.id:takeFromDeck(t,'quizDeck',Object.keys(RESEARCH));
+  t.quiz={id,from:onSite?'site':'board',award:onSite?30:square.kind==='symposium'?60:40,order:shuffle([0,1,2]),picked:null};
+  t.reviewed=true;t.phase='quiz';
+}
+function roll(t,faces){
+  if(t.phase!=='ready')return;
+  const player=t.labs[t.turn],old=player.pos,total=faces[0]+faces[1],at=(old+total)%TRACK.length;
+  t.dice=faces.slice();t.reviewed=false;t.quiz=null;t.report=null;player.pos=at;
+  note(t,LABS[t.turn]+' rolled '+total+' and reached '+TRACK[at].name+'.');
+  if(old+total>=TRACK.length){player.cash+=LAP_GRANT;note(t,LABS[t.turn]+' collected 100 credits at Start.');}
+  const tile=TRACK[at],holding=t.portfolio[at];
+  if(tile.kind==='station'){
+    if(!holding||holding.owner===t.turn){t.phase='site';return;}
+    const due=feeAt(t,at);
+    if(pay(t,due,holding.owner)){
+      note(t,LABS[t.turn]+' paid '+due+' credits to '+LABS[holding.owner]+'.');
+      settle(t,'Visiting fee paid',tile.name+' belongs to '+LABS[holding.owner]+'. Your lab transferred '+due+' credits.');
+    }
+  } else if(tile.kind==='chance'){t.phase='draw';}
+  else if(tile.kind==='review'||tile.kind==='symposium'){startQuiz(t);}
+  else if(tile.kind==='grant'){
+    player.cash+=55;note(t,LABS[t.turn]+' received a 55-credit travel grant.');
+    settle(t,'Travel grant awarded','Your trip to the next analysis workshop is funded. Collect 55 credits.');
+  } else if(tile.kind==='compute'){
+    if(pay(t,40)){note(t,LABS[t.turn]+' spent 40 credits on compute.');settle(t,'Compute time booked','Your next simulation has a slot on the cluster. Your lab paid 40 credits.');}
+  } else {settle(t,'A new circuit','Your lab collected its 100-credit grant on arriving at Start.');}
+}
+function drawCard(t){
+  if(t.phase!=='draw')return;
+  const e=EVENTS[takeFromDeck(t,'eventDeck',EVENTS.map((_,i)=>i))];
+  if(e.amount<0&&!pay(t,-e.amount))return;
+  if(e.amount>0)t.labs[t.turn].cash+=e.amount;
+  const change=(e.amount>0?'+':'−')+Math.abs(e.amount)+' credits';
+  note(t,LABS[t.turn]+' drew “'+e.title+'” ('+change+').');
+  settle(t,e.title,e.body+' '+change+'.');
+}
+function answer(t,choice){
+  if(t.phase!=='quiz'||!t.quiz.order.includes(choice))return;
+  const q=t.quiz;q.picked=choice;t.phase='answer';
+  if(choice===0){t.labs[t.turn].cash+=q.award;note(t,LABS[t.turn]+' earned '+q.award+' credits in peer review.');}
+  else note(t,LABS[t.turn]+' completed a peer review without a grant.');
+}
+function finishReview(t){
+  if(t.phase!=='answer'&&t.phase!=='quiz')return;
+  const onSite=t.quiz.from==='site';t.quiz=null;
+  if(onSite){t.phase='site';return;}
+  nextTurn(t);
+}
+function invest(t){
+  if(t.phase!=='site')return;
+  const player=t.labs[t.turn],at=player.pos,tile=TRACK[at],card=RESEARCH[tile.id],holding=t.portfolio[at],upgrade=Boolean(holding);
+  if(upgrade&&(holding.owner!==t.turn||holding.level!==1))return;
+  const cost=upgrade?UPGRADE_COST:card.price;if(player.cash<cost)return;
+  player.cash-=cost;t.portfolio[at]={owner:t.turn,level:upgrade?2:1};
+  const base=upgrade?'The institute now charges ':'Visitors will pay ';
+  const complete=!upgrade && fullDistrict(t,t.turn,card.group);
+  note(t,LABS[t.turn]+(upgrade?' upgraded ':' funded ')+card.name+' for '+cost+' credits.');
+  if(complete)note(t,LABS[t.turn]+' completed '+GROUPS[card.group].name+'.');
+  settle(t,complete?'District completed':upgrade?'Institute upgraded':'Station founded',card.name+' is yours. '+base+feeAt(t,at)+' credits per visit.'+(complete?' Visiting fees doubled throughout the district.':''));
+}
+function nextTurn(t){
+  if(t.phase==='over')return;
+  if(t.turn===1 && t.round===t.limit){endGame(t);return;}
+  if(t.turn===1)t.round++;
+  t.turn=1-t.turn;t.phase='ready';t.reviewed=false;t.quiz=null;t.report=null;
+}
+function botChoice(t){
+  const p=t.labs[t.turn],tile=TRACK[p.pos];
+  if(t.phase==='ready')return ['roll'];
+  if(t.phase==='draw')return ['draw'];
+  if(t.phase==='answer')return ['continue'];
+  if(t.phase==='quiz')return ['answer',Math.random()<0.72?0:(Math.random()<0.5?1:2)];
+  if(t.phase==='done')return ['end'];
+  if(t.phase==='site'){
+    const card=RESEARCH[tile.id],entry=t.portfolio[p.pos];
+    if(!t.reviewed&&(p.cash<card.price+50||Math.random()<0.5))return ['review'];
+    const cost=entry?UPGRADE_COST:card.price;
+    const related=owned(t,t.turn).filter(([i])=>RESEARCH[TRACK[i].id].group===card.group).length;
+    const reserve=!entry&&related===2?30:65;
+    if((!entry||entry.level===1)&&p.cash>=cost+reserve)return ['invest'];
+    return ['pass'];
+  }
+  return null;
+}
+
+// All artwork is drawn locally, including the wireframe wave and the board's mathematical diagrams.
+function line(ctx, pts, color, width=1.5, close=false, fill=null){
+  if(!pts.length)return;
+  ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
+  for(const pt of pts.slice(1))ctx.lineTo(pt[0],pt[1]);
+  if(close)ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(color){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();}
+}
+function curve(ctx,fn,start,end,steps,color,width=1.5){
+  const pts=[];for(let i=0;i<=steps;i++)pts.push(fn(start+(end-start)*i/steps));line(ctx,pts,color,width);
+}
+function circle(ctx,x,y,r,stroke,width=1.5,fill=null){
+  ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);
+  if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}
+}
+function setupCanvas(el,w,h){
+  const dpr=Math.min(window.devicePixelRatio||1,2.5);
+  el.width=Math.max(1,Math.round(w*dpr));el.height=Math.max(1,Math.round(h*dpr));
+  const ctx=el.getContext('2d');if(!ctx)return null;
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineJoin='round';ctx.lineCap='round';return ctx;
+}
+function inkIcon(el){
+  const name=el.dataset.icon,rect=el.getBoundingClientRect(),w=rect.width,h=rect.height;
+  if(!w||!h)return;const ctx=setupCanvas(el,w,h);if(!ctx)return;
+  const ink=getComputedStyle(el).color;ctx.save();
+  const tools=['book','help','reset','close','dice','download','grid','log','badge','clock','stack','users','flask','back','external','logo','flag','check','coin','trophy','bot'];
+  if(tools.includes(name)){
+    const s=Math.min(w,h)/24;ctx.translate((w-24*s)/2,(h-24*s)/2);ctx.scale(s,s);
+    const path=(d,width=1.65)=>{ctx.lineWidth=width;ctx.strokeStyle=ink;ctx.stroke(new Path2D(d));};
+    switch(name){
+      case 'book':path('M2.5 5.2 Q7 3.4 11.8 6.1 Q16.2 3.4 21.5 5.2 V18 Q16 16.5 11.8 19.5 Q7.2 16.5 2.5 18 Z M11.8 6.1 V19.3');break;
+      case 'help':circle(ctx,12,12,9,ink);path('M9.6 9.1 Q10.2 6.2 13.2 7 Q16.2 7.9 14.3 10.7 L12 12.8 V14');circle(ctx,12,16.6,.9,null,1,ink);break;
+      case 'reset':path('M4 10 A8.2 8.2 0 1 1 5.5 17 M4 4.8 V10.4 H9.6');break;
+      case 'close':path('M5.7 5.7 L18.3 18.3 M18.3 5.7 L5.7 18.3');break;
+      case 'dice':path('M9 4.5 L17.8 2.8 Q19 2.6 19.2 4 L21 12.8 Q21.2 14 19.8 14.4 L16.5 15 M3.5 8.2 L12.2 7.6 Q13.8 7.5 14 9 L14.8 18.1 Q14.9 19.5 13.4 19.7 L4.6 20.2 Q3.2 20.3 3 18.8 L2.3 10 Q2.2 8.5 3.5 8.2 Z');[[5.8,11.2],[8.6,14],[11.2,17],[16.9,6.1],[18.1,10.9]].forEach(p=>circle(ctx,...p,1,null,1,ink));break;
+      case 'download':path('M12 3 V15 M8 11 L12 15 L16 11 M4.2 15 V20 H19.8 V15');break;
+      case 'grid':path('M3 3 H21 V21 H3 Z M3 8 H21 M3 16 H21 M8 3 V21 M16 3 V21');break;
+      case 'log':path('M5 2.5 H19.5 V21 H5 Z M8.5 7 H16 M8.5 11 H16 M8.5 15 H13');break;
+      case 'badge':path('M4 20 H20 M6 18 V10 M10 18 V10 M14 18 V10 M18 18 V10 M3 8 L12 3 L21 8 Z');break;
+      case 'clock':circle(ctx,12,12,8.5,ink);path('M12 6 V12 L16 14');break;
+      case 'stack':path('M2.5 8 L12 3 L21.5 8 L12 13 Z M3 12 L12 17 L21 12 M3 16 L12 21 L21 16');break;
+      case 'users':circle(ctx,9,8,3.5,ink);path('M2.5 20 Q2.5 13.5 9 13.5 Q15.5 13.5 15.5 20 M16 5 Q21.2 5.5 19 10 M18 14 Q22 15 22 20');break;
+      case 'flask':path('M8 3 H16 M10 3 V10 L4 19 Q3.4 21 5.5 21 H18.5 Q20.6 21 20 19 L14 10 V3 M7.5 15 H16.5');break;
+      case 'back':path('M14.5 5 L7.5 12 L14.5 19');break;
+      case 'external':path('M14 3 H21 V10 M21 3 L11 13 M10 5 H4 V20 H19 V14');break;
+      case 'logo':
+        for(let k=0;k<4;k++)curve(ctx,x=>[x,11.7+Math.sin((x-3)*.33+k*.14)*(4.4-k*.3)+(k-1.5)*2.2],1.6,22.3,35,ink,1.25);
+        break;
+      case 'flag':path('M5.5 21 V3.5 Q10 1.8 14 4.6 Q16.6 6 20 4.3 L18.8 12 Q15.8 13.5 12 11.4 Q8.9 9.8 5.5 11');break;
+      case 'check':path('M4.5 12 L9.5 17 L19.8 6',2);break;
+      case 'coin':circle(ctx,12,12,8.5,ink);circle(ctx,12,12,6.2,ink,1);path('M14 9 Q9 7 9 12 Q9 16.8 14 15');break;
+      case 'trophy':path('M7 4 H17 V10 Q17 16 12 16 Q7 16 7 10 Z M7 6 H3 Q3 12 8 12 M17 6 H21 Q21 12 16 12 M12 16 V20 M7.5 21 H16.5');break;
+      case 'bot':path('M4 8 H20 V19 H4 Z M12 4 V8 M1.8 11 V16 M22.2 11 V16');circle(ctx,12,3.4,1.5,ink);circle(ctx,8.5,12,1,null,1,ink);circle(ctx,15.5,12,1,null,1,ink);path('M9 16 H15');break;
+    }
+  } else {
+    const s=Math.min(w/60,h/40);ctx.translate((w-60*s)/2,(h-40*s)/2);ctx.scale(s,s);
+    const L=(pts,wd=1.65,cl=false,fill=null)=>line(ctx,pts,ink,wd,cl,fill);
+    const C=(x,y,r,wd=1.65,fill=null)=>circle(ctx,x,y,r,ink,wd,fill);
+    const F=(fn,a,b,n=40,wd=1.55)=>curve(ctx,fn,a,b,n,ink,wd);
+    const P=(d,wd=1.7)=>{ctx.strokeStyle=ink;ctx.lineWidth=wd;ctx.stroke(new Path2D(d));};
+    switch(name){
+      case 'dyadic':
+        for(const [x,y,size] of [[30,3,29],[22.5,17,14.5],[37.5,17,14.5]])L([[x,y],[x-size/2,y+size*.92],[x+size/2,y+size*.92]],1.6,true);
+        L([[22.5,17],[37.5,17],[30,30.5]],1.3,true);break;
+      case 'trilinear':
+        [0,1,2].forEach(k=>F(x=>[x,10+9*k+5.4*Math.sin(x*.19+k*1.7)],6,54,55,1.8));break;
+      case 'lipschitz':
+        for(let v=0;v<3;v++)for(let u=0;u<4;u++){const x=9+u*12,y=8+v*10,a=.65*Math.sin(u*.75+v*.6)-.3,dx=7*Math.cos(a),dy=7*Math.sin(a);L([[x,y],[x+dx,y+dy]],1.4);L([[x+dx*.59-dy*.3,y+dy*.59+dx*.3],[x+dx,y+dy],[x+dx*.59+dy*.3,y+dy*.59-dx*.3]],1.25);}break;
+      case 'kakeya':
+        for(let i=0;i<7;i++){const a=(-76+i*17)*Math.PI/180,x=28+i*.55,y=22-i*.38,dx=16*Math.cos(a),dy=16*Math.sin(a),nx=-dy*.085,ny=dx*.085;L([[x-dx+nx,y-dy+ny],[x+dx+nx,y+dy+ny],[x+dx-nx,y+dy-ny],[x-dx-nx,y-dy-ny]],1.1,true);}break;
+      case 'extension':
+        for(let l=-2;l<=2;l++)F(t=>[30+17*t+3.3*l,18+9*t*t+1.7*l*l-3.4*l],-1,1,22,1.15);
+        for(let l=-2;l<=2;l++)F(t=>[30+8.5*l+6.6*t,18+2.25*l*l+6.8*t*t-6.8*t],-1,1,22,1.15);break;
+      case 'bochner':
+        L([[6,33],[54,33]],1);[.55,.85,1.25].forEach(q=>F(t=>[30+21*t,33-26*Math.pow(Math.max(0,1-t*t),q)],-1,1,60,1.45));break;
+      case 'wave':
+        for(let i=0;i<4;i++)F(t=>[t,12+i*4.7+7*Math.sin((t-8)*.155+i*.37)],5,55,50,1.6);break;
+      case 'schrodinger':
+        L([[5,25],[55,25]],.85);[0,1].forEach(k=>F(t=>[t,25-(k?13:17)*Math.exp(-Math.pow((t-(k?34:25))/(k?12:9),2))*Math.cos((t-25)*.5+k*.5)],5,55,100,1.45));break;
+      case 'heat':
+        for(let k=0;k<4;k++)F(t=>[30+(20-k*4)*Math.cos(t)+(2.5-k*.2)*Math.cos(2*t+.6),21+(14-k*2.8)*Math.sin(t)+1.5*Math.sin(3*t-.5)],0,Math.PI*2,60,1.35);break;
+      case 'porous':
+        for(let row=0;row<3;row++)for(let col=0;col<5;col++)C(10+col*9+(row%2)*3,9+row*10,1.4,.8,ink);
+        [0,1].forEach(k=>F(t=>[7+t*46,13+k*10+3.2*Math.sin(t*12+k)],0,1,45,1.6));break;
+      case 'euler':
+        L([[7,33],[53,33]],2);for(let i=0;i<4;i++)F(t=>[7+t*46,8+i*5+7.2*Math.sin(t*6.1+i*.2)*Math.sin(t*Math.PI)],0,1,45,1.3);break;
+      case 'computer':
+        for(let i=0;i<3;i++)F(t=>[7+t*46,11+i*8.5+4*Math.sin(t*9+i*.7)],0,1,45,1.45);
+        C(28,16,2,1,ink);L([[40,23],[49,23],[49,31],[40,31]],1.2,true);break;
+      case 'start':
+        P('M15 35 V6 Q22 2 30 7 Q37 12 46 6 L44 23 Q36 28 29 22 Q21 17 15 21',2.2);P('M11 36 H21',2);break;
+      case 'grant':
+        P('M10 19 L30 7 L50 19 Z M13 20 H47 M16 23 V31 M24 23 V31 M36 23 V31 M44 23 V31 M12 34 H48 M9 37 H51',1.85);break;
+      case 'symposium':
+        P('M5 16 L29 6 L54 16 L29 25 Z M14 21 V28 Q29 37 44 28 V21 M51 18 V29',2.1);C(51,31,1.4,1,ink);break;
+      case 'compute':
+        P('M17 8 H43 V32 H17 Z M22 12.5 H38 V27.5 H22 Z',1.85);
+        for(let i=0;i<4;i++){const x=20+i*6.5;L([[x,4],[x,8]],1.6);L([[x,32],[x,36]],1.6);const y=10+i*6.3;L([[12,y],[17,y]],1.6);L([[43,y],[48,y]],1.6);}break;
+      case 'review':
+        P('M17 7 H36 L43 14 V34 H17 Z M35 7 V15 H42 M22 20 H36 M22 25 H32 M11 12 V37 H35',1.75);break;
+      case 'chance':
+        P('M16 11 L30 6 L38 29 L24 34 Z M24 9 L41 7 L44 32 L27 34 Z',1.2);
+        P('M28 9 H46 V33 H28 Z',1.7);P('M34 16 Q34.5 12.7 38 13.4 Q42 14.3 39.4 18 L36.8 20.5 V22',1.8);C(36.8,26,1.15,1,ink);break;
+    }
+  }ctx.restore();
+}
+function paintIcons(root=document){root.querySelectorAll('canvas[data-icon]').forEach(inkIcon);}
+function drawWave(el){
+  const box=el.getBoundingClientRect(),w=box.width,h=box.height;
+  if(!w||!h)return;const c=setupCanvas(el,w,h);if(!c)return;
+  const bg=c.createLinearGradient(0,0,w,h);
+  bg.addColorStop(0,'#152f3c');bg.addColorStop(.58,'#183b45');bg.addColorStop(1,'#112a36');c.fillStyle=bg;c.fillRect(0,0,w,h);
+  const grid='rgba(154,204,189,.12)';
+  const step=Math.max(20,w/18);
+  for(let x=step*.5;x<w;x+=step)line(c,[[x,0],[x,h]],grid,.55);
+  for(let y=step*.5;y<h;y+=step)line(c,[[0,y],[w,y]],grid,.55);
+  for(let i=0;i<65;i++){
+    const x=w*((Math.sin(i*57.31+2)*513.7)%1+1)%w,y=h*((Math.sin(i*13.29+5)*613.9)%1+1)%h;
+    circle(c,x,y,i%7===0?1:.55,null,0,'rgba(222,223,186,.47)');
+  }
+  const shape=(x,y)=>.98*Math.exp(-1.38*(x-.08)**2-1.3*(y-.01)**2)*Math.cos(4.85*x-2.4*y-.28)+.25*Math.exp(-3*(x-.83)**2-3*(y+.4)**2);
+  const project=(x,y)=>[w*(.715+.375*x+.15*y),h*(.725+.05*x+.21*y-.435*shape(x,y))];
+  const rows=51,cols=76,x0=-1.49,x1=1.47,y0=-1.06,y1=1.24;
+  let before=null;
+  for(let j=0;j<=rows;j++){
+    const y=y0+(y1-y0)*j/rows,pts=[];
+    for(let k=0;k<=cols;k++)pts.push(project(x0+(x1-x0)*k/cols,y));
+    if(before){
+      line(c,before.concat(pts.slice().reverse()),null,0,true,'#173944');
+      line(c,pts,j%8===0?'#b9cd9f':j%4===0?'#7fb5a2':'#5a998e',j%8===0?1.05:.7);
+      for(let k=0;k<=cols;k+=3)line(c,[before[k],pts[k]],k%12===0?'rgba(248,210,141,.62)':'rgba(177,217,187,.4)',.65);
+    }before=pts;
+  }
+  const fade=c.createLinearGradient(0,0,w*.64,0);fade.addColorStop(0,'rgba(18,43,54,.63)');fade.addColorStop(.61,'rgba(18,43,54,.15)');fade.addColorStop(1,'rgba(18,43,54,0)');c.fillStyle=fade;c.fillRect(0,0,w,h);
+  const xs=[.035,.965],ys=[.05,.95];
+  for(const xx of xs)for(const yy of ys){const x=w*xx,y=h*yy;line(c,[[x-3.5,y],[x+3.5,y]],'#b1b99c',.9);line(c,[[x,y-3.5],[x,y+3.5]],'#b1b99c',.9);}
+}
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon=(name,cls='')=>'<canvas class="'+cls+'" data-icon="'+name+'" aria-hidden="true"></canvas>';
+const pawn=i=>'<span class="pawn p'+i+'" aria-hidden="true">'+(i?'Δ':'λ')+'</span>';
+const swatch=(color)=>'<span class="swatch" style="--sw:'+color+'" aria-hidden="true"></span>';
+function button(action,label,style='primary',sym='',extra=''){
+  return '<button class="btn '+style+'" data-action="'+action+'" '+extra+'>'+(sym?icon(sym):'')+label+'</button>';
+}
+function linkBtn(action,label,extra=''){return '<button class="text-btn" data-action="'+action+'" '+extra+'>'+label+'</button>';}
+const compact={dyadic:'Dyadic',trilinear:'Trilinear',lipschitz:'Fields',kakeya:'Kakeya',extension:'Extension',bochner:'B.–Riesz',wave:'Waves',schrodinger:'Schröd.',heat:'Hot spots',porous:'Porous',euler:'Euler',computer:'Halting',review:'Review',chance:'Chance',grant:'Grant',compute:'Compute',symposium:'Talk',start:'Start'};
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+let table=loadTable(),motion=null,botTimer=null,walkTimer=null,modalView=null;
+const dialog=$('sheet');
+function coord(i){
+  if(i<6)return [6,6-i,'bottom'];
+  if(i<=10)return [11-i,1,'left'];
+  if(i<=15)return [1,i-9,'top'];
+  return [i-14,6,'right'];
+}
+function layBoard(){
+  const fragment=document.createDocumentFragment();
+  TRACK.forEach((tile,i)=>{
+    const [r,col,edge]=coord(i),el=document.createElement('button'),station=tile.kind==='station',card=RESEARCH[tile.id],g=station?GROUPS[card.group]:null;
+    el.type='button';el.className='tile '+(station?'station':('special '+tile.kind))+' edge-'+edge;el.dataset.action='tile';el.dataset.at=i;
+    el.style.gridRow=String(r);el.style.gridColumn=String(col);
+    if(g){el.style.setProperty('--band',g.color);el.style.setProperty('--art',g.ink);el.style.setProperty('--focus',g.ink);}
+    el.innerHTML=icon(station?tile.id:tile.icon,'art')+'<span class="tile-name tile-long">'+tile.name+'</span><span class="tile-name tile-short" aria-hidden="true">'+compact[tile.id||tile.kind]+'</span><span class="tile-meta"></span><span class="ownership"></span><span class="tokens"></span>';
+    fragment.appendChild(el);
+  });
+  $('board').appendChild(fragment);
+  $('legend').innerHTML=Object.entries(GROUPS).map(([key,g])=>'<button data-action="atlas" data-group="'+key+'" title="Browse '+g.name+'">'+swatch(g.color)+g.name+'</button>').join('');
+}
+function renderPositions(){
+  const positions=table.labs.map((lab,i)=>motion&&i===motion.who?motion.at:lab.pos);
+  document.querySelectorAll('.tile').forEach(el=>{
+    const i=Number(el.dataset.at),t=TRACK[i],entry=table.portfolio[i],ppl=positions.map((pos,p)=>pos===i?p:null).filter(v=>v!==null);
+    el.classList.toggle('occupied',ppl.length>0);
+    el.querySelector('.tokens').innerHTML=ppl.map(pawn).join('');
+    el.querySelector('.ownership').innerHTML=entry?'<span class="owner p'+entry.owner+'">'+(entry.owner?'Δ':'λ')+(entry.level===2?'★':'')+'</span>':'';
+    const meta=t.kind==='station'?(entry?feeAt(table,i)+' fee':RESEARCH[t.id].price+' cr'):t.tag;
+    el.querySelector('.tile-meta').textContent=meta;
+    const label=t.name+' · '+meta+(entry?' · '+LABS[entry.owner]+' '+(entry.level===2?'institute':'station'):'')+(ppl.length?' · '+ppl.map(v=>LABS[v]).join(' and ')+' here':'');
+    el.title=label;el.setAttribute('aria-label',label);
+  });
+}
+function setPips(faces){
+  faces.forEach((f,i)=>{$('die'+i).innerHTML=PIPS[f].map(p=>'<b style="grid-area:'+(Math.floor(p/3)+1)+' / '+(p%3+1)+'"></b>').join('');});
+}
+function diceLabel(){
+  const d=table.dice;
+  $('diceCaption').textContent=motion?'Rolling…':d?'Last roll · '+(d[0]+d[1]):'Ready to roll';
+  $('diceTray').setAttribute('aria-label',motion?'Dice rolling':d?'Last roll, '+d.join(' and '):'Two dice ready to roll');
+  $('diceTray').classList.toggle('rolling',!!motion);
+  setPips(d||[3,5]);
+}
+function roleLabel(i){return table.mode==='solo'?(i===0?'You':'Computer'):'Player '+(i+1);}
+function renderLedger(){
+  $('labs').innerHTML=table.labs.map((l,i)=>{
+    const count=owned(table,i).length,active=table.phase!=='over'&&table.turn===i;
+    return '<button class="prow '+(active?'active ':'')+(i?'p2row':'')+'" data-action="portfolio" data-lab="'+i+'" aria-label="View '+LABS[i]+' portfolio, '+l.cash+' credits, '+count+' station'+(count===1?'':'s')+'">'+pawn(i)+'<span class="pinfo"><strong>'+LABS[i]+'</strong><small>'+roleLabel(i)+' · '+count+' station'+(count===1?'':'s')+'</small></span><span class="budget"><strong>'+l.cash+' <span>cr</span></strong><small>Funding</small></span></button>';
+  }).join('');
+}
+function renderLog(){
+  $('log').innerHTML=table.log.map(e=>'<li><span class="log-round">R'+String(e.round).padStart(2,'0')+'</span><span>'+esc(e.text)+'</span></li>').join('');
+}
+function outcomeTitle(){
+  const winner=table.result.winner;
+  return winner===null?'The labs tie':LABS[winner]+' wins';
+}
+function turnInfo(){
+  const t=table,idx=t.turn,player=t.labs[idx],at=player.pos,square=TRACK[at],card=RESEARCH[square.id],cpu=isComputer(t);
+  let title='',body='',actions='',links='';
+  if(motion){
+    title='Rolling the dice';body=LABS[idx]+' is moving clockwise around the board.';
+  } else if(t.phase==='over'){
+    title=outcomeTitle();body=t.result.bankrupt===null?'All '+t.limit+' rounds are complete. Final worth includes funding, stations and district bonuses.':LABS[t.result.bankrupt]+' ran short of cash on a required payment.';
+    actions=button('score','Final accounts','primary','trophy');links=linkBtn('new','Play again');
+  } else if(t.phase==='ready'){
+    title=cpu?'Euler Lab’s turn':t.mode==='solo'?'Your move':LABS[idx]+'’s turn';
+    body=cpu?'The computer is preparing its roll.':'You’re at '+square.name+'. Roll both dice to move around the board.';
+    actions=button('roll','Roll dice','primary','dice');
+  } else if(t.phase==='site'){
+    const entry=t.portfolio[at],ownedHere=!!entry,price=entry?UPGRADE_COST:card.price;
+    title=square.name;
+    body=ownedHere?(entry.level===2?'Your institute earns '+feeAt(t,at)+' credits per visit.':'Upgrade for '+UPGRADE_COST+' credits to double the visiting fee to '+feeAt(t,at)*2+' credits.'):card.brief;
+    if(!entry||entry.level===1){
+      const enabled=player.cash>=price;
+      actions+=button('invest',(ownedHere?'Upgrade':'Fund station')+' · '+price+' cr','primary','badge',enabled?'':'disabled');
+      if(!enabled)body+=' Your lab has '+player.cash+' credits available.';
+    }
+    if(!t.reviewed)actions+=button('review','Peer review · earn 30 cr','secondary','book');
+    links=linkBtn('tile','Research card','data-at="'+at+'"')+linkBtn('pass','Pass turn');
+  } else if(t.phase==='quiz'){
+    const q=t.quiz,c=RESEARCH[q.id];
+    title=square.kind==='symposium'?'Symposium question':'Peer review';
+    body=c.question;
+    actions=q.order.map((k,j)=>'<button class="btn secondary turn-choice" data-action="answer" data-value="'+k+'"><b>'+String.fromCharCode(65+j)+'</b><span>'+c.choices[k]+'</span></button>').join('');
+    links=linkBtn('card','Read research card','data-id="'+q.id+'"')+linkBtn('skip','Skip review');
+  } else if(t.phase==='answer'){
+    const q=t.quiz,c=RESEARCH[q.id],good=q.picked===0;
+    title=good?'Grant awarded':'Review returned';
+    body=(good?'You earned '+q.award+' credits. ':'The answer is “'+c.choices[0].replace(/[.]$/,'')+'.” ').replace('.. ','. ')+c.why;
+    actions=button('continue',q.from==='site'?'Return to station':'End turn','primary',q.from==='site'?'badge':'check');
+    links=linkBtn('card','Read the research','data-id="'+q.id+'"');
+  } else if(t.phase==='draw'){
+    title='Chance card';body='Draw from the deck to find out what happens to your research budget.';
+    actions=button('draw','Draw a card','primary','stack');
+  } else if(t.phase==='done'){
+    title=t.report.title;body=t.report.body;
+    actions=button('end','End turn','primary','check');
+    if(card)links=linkBtn('tile','Research card','data-at="'+at+'"');
+  }
+  const kicker=t.phase==='over'?'Final standings':motion?'Dice in motion':cpu?'Computer turn':t.phase==='ready'?'Turn desk':t.phase==='quiz'?'Review · '+t.quiz.award+' cr':LABS[idx];
+  const motif=t.phase==='over'?icon('trophy'):pawn(idx);
+  const turnNo=String((t.round-1)*2+idx+1).padStart(2,'0');
+  return '<div class="turn-kicker"><span class="who">'+motif+esc(kicker)+'</span><span class="turn-num">Turn '+turnNo+'</span></div><h2>'+esc(title)+'</h2><p>'+esc(body)+'</p>'+
+    (motion?'':cpu?'<div class="computing"><i></i>Computer playing</div>':(actions?'<div class="turn-actions">'+actions+'</div>':'')+(links?'<div class="turn-links">'+links+'</div>':''));
+}
+function renderDock(){
+  const t=table,p=t.labs[t.turn];
+  let action='desk',title='Turn desk';
+  if(!motion&&!isComputer(t)){
+    if(t.phase==='ready'){action='roll';title='Roll dice';}
+    else if(t.phase==='done'){action='end';title='End turn';}
+    else if(t.phase==='over'){action='score';title='Final accounts';}
+  }
+  $('mobileDock').innerHTML='<div class="dock-ident">'+pawn(t.turn)+'<span>'+LABS[t.turn]+'<small>'+p.cash+' credits</small></span></div>'+button(action,title,'modal-primary',action==='roll'?'dice':'');
+}
+function announce(text){$('announcement').textContent=text;}
+function render(){
+  $('modeTag').textContent=table.mode==='solo'?'Solo play':'Two players';
+  $('roundTag').textContent='Round '+table.round+' of '+table.limit;
+  document.querySelector('.round-icon').style.setProperty('--angle',(360*table.round/table.limit)+'deg');
+  renderPositions();diceLabel();$('turnContent').innerHTML=turnInfo();renderLedger();renderLog();renderDock();
+  paintIcons($('turnContent'));paintIcons($('mobileDock'));scheduleBot();
+}
+function scheduleBot(){
+  clearTimeout(botTimer);
+  if(motion||dialog.open||document.hidden||!isComputer(table))return;
+  botTimer=setTimeout(()=>{
+    if(dialog.open||document.hidden||motion||!isComputer(table))return;
+    const action=botChoice(table);if(action)play(action[0],action[1],true);
+  },table.phase==='answer'||table.phase==='done'?1200:850);
+}
+const dieFace=()=>1+Math.floor(Math.random()*6);
+function animateRoll(faces,old,p){
+  const count=faces[0]+faces[1],reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){render();announce(LABS[p]+' rolled '+count+' and reached '+TRACK[table.labs[p].pos].name+'.');return;}
+  motion={who:p,at:old};render();
+  let beat=0,step=0;
+  function tick(){
+    if(!motion)return;
+    if(beat<4){setPips([dieFace(),dieFace()]);beat++;walkTimer=setTimeout(tick,75);return;}
+    setPips(faces);
+    if(step<count){step++;motion.at=(old+step)%TRACK.length;renderPositions();walkTimer=setTimeout(tick,78);return;}
+    motion=null;render();announce(LABS[p]+' rolled '+count+' and reached '+TRACK[table.labs[p].pos].name+'.');
+  }
+  tick();
+}
+function play(action,value,cpu=false){
+  if(dialog.open||motion||table.phase==='over'||cpu!==isComputer(table))return;
+  const t=table;
+  if(action==='roll'&&t.phase==='ready'){
+    const old=t.labs[t.turn].pos,who=t.turn,faces=[dieFace(),dieFace()];
+    roll(t,faces);saveTable(t);animateRoll(faces,old,who);return;
+  }
+  if(action==='draw'&&t.phase==='draw')drawCard(t);
+  else if(action==='invest'&&t.phase==='site')invest(t);
+  else if(action==='review'&&t.phase==='site'&&!t.reviewed)startQuiz(t);
+  else if(action==='answer'&&t.phase==='quiz')answer(t,value);
+  else if((action==='continue'&&t.phase==='answer')||(action==='skip'&&t.phase==='quiz'))finishReview(t);
+  else if(action==='pass'&&t.phase==='site'){note(t,LABS[t.turn]+' passed at '+TRACK[t.labs[t.turn].pos].name+'.');nextTurn(t);}
+  else if(action==='end'&&t.phase==='done')nextTurn(t);
+  else return;
+  const restore=!cpu&&$('turnPanel').contains(document.activeElement);
+  saveTable(t);render();announce($('turnContent').querySelector('h2').textContent+'. '+$('turnContent').querySelector('p').textContent);
+  if(restore&&!dialog.open)$('turnPanel').focus({preventScroll:true});
+}
+function wrapSheet(label,body){
+  return '<div class="sheet-shell"><div class="sheet-top"><span class="eyebrow">'+label+'</span><button type="button" class="close" data-action="close" aria-label="Close dialog">'+icon('close')+'</button></div>'+body+'</div>';
+}
+function showSheet(view,html,wide=false,preserveScroll=false){
+  modalView=view;clearTimeout(botTimer);
+  const top=preserveScroll?dialog.scrollTop:0;
+  $('sheetBody').innerHTML=html;dialog.classList.toggle('atlas-wide',wide);
+  if(!dialog.open)dialog.showModal();dialog.scrollTop=top;paintIcons($('sheetBody'));
+}
+function showAtlas(group='all',refilter=false){
+  if(group!=='all'&&!GROUPS[group])group='all';
+  const filters=[['all','All districts'],...Object.entries(GROUPS).map(([k,g])=>[k,g.name])].map(([k,n])=>'<button data-action="atlas-filter" data-group="'+k+'" aria-pressed="'+(group===k)+'">'+n+'</button>').join('');
+  const cards=Object.entries(RESEARCH).filter(([,v])=>group==='all'||v.group===group).map(([id,c])=>{
+    const g=GROUPS[c.group];
+    return '<button class="atlas-card" data-action="card" data-id="'+id+'"><span class="atlas-icon" style="--art:'+g.ink+';--tint:'+g.tint+'">'+icon(id)+'</span><span><strong>'+c.name+'</strong><small>'+g.name+' · '+(c.year?'Numerical study':'AI preprint')+'</small></span></button>';
+  }).join('');
+  showSheet({type:'atlas',group},wrapSheet('Research collection','<h2 id="sheetTitle">Research atlas</h2><p class="lead">Open any station for the mathematical result, the role of AI and the original paper.</p><div class="filter-list" aria-label="Filter research districts">'+filters+'</div><div class="atlas-grid">'+cards+'</div>'),true,refilter);
+  if(refilter)dialog.querySelector('[data-group="'+group+'"]').focus({preventScroll:true});
+}
+function showCard(id){
+  const c=RESEARCH[id];if(!c)return;
+  const g=GROUPS[c.group],at=TRACK.findIndex(t=>t.id===id),entry=table.portfolio[at];
+  const back=modalView?.type==='atlas'?modalView.group:modalView?.fromAtlas??null;
+  const badge=c.year?'ML numerical study':'AI-written preprint';
+  const stats='<div class="card-stats"><span>Station · '+c.price+' cr</span><span>Base fee · '+c.fee+' cr</span>'+(entry?'<span>'+LABS[entry.owner]+' · '+(entry.level===2?'Institute':'Station')+'</span>':'')+'</div>';
+  const block='<div class="detail-hero"><span class="detail-icon" style="--art:'+g.ink+';--tint:'+g.tint+'">'+icon(id)+'</span><div><span class="atlas-tag">'+swatch(g.color)+g.name+'</span><h2 id="sheetTitle">'+c.name+'</h2></div></div>'+
+    '<p class="lead">'+c.brief+'</p>'+stats+'<div class="sheet-rule"></div><section class="detail-section"><h3>'+c.topic+'</h3><p>'+esc(c.result)+'</p></section>'+
+    '<section class="detail-section"><h3>What did AI do?</h3><p>'+esc(c.role||OPENAI_ROLE)+'</p></section>'+
+    '<div class="source-meta"><span class="source-badge '+(c.year?'numerical':'')+'">'+badge+'</span><span>'+(c.year?'Wang et al. · 2025':'OpenAI · 2026')+'</span></div>'+
+    '<a class="source-link" href="'+esc(c.source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(c.source.title)+icon('external')+'</a>'+
+    '<div class="modal-footer"><button class="atlas-back" data-action="atlas" data-group="'+(back||'all')+'">'+icon('book')+'Research atlas</button>'+button('close','Back to game','modal-primary')+'</div>';
+  showSheet({type:'card',id,fromAtlas:back},wrapSheet('Research card',block));
+}
+const SPECIAL_INFO={
+  start:'Start here with 450 credits. Every time you pass or land on Start after a roll, collect 100 credits. Landing exactly on the square pays once.',
+  grant:'Collect 55 credits for your lab. The travel grant is paid immediately when you land here.',
+  compute:'Pay 40 credits for cluster time. A lab that cannot cover a required payment loses the game.',
+  chance:'Draw a card from the shuffled event deck. Workshops, compute bills and grants can add or deduct funding. Played cards return after the deck runs out.',
+  review:'Draw a question from the twelve research cards. A correct answer earns 40 credits. Read the research card during the review if you like.',
+  symposium:'Take a question from the research deck during a symposium. A correct answer earns your lab 60 credits.'
+};
+function showTile(at){
+  const t=TRACK[at];if(!t)return;if(t.kind==='station'){showCard(t.id);return;}
+  const body='<div class="detail-hero"><span class="detail-icon" style="--art:#42695d;--tint:#e2e8d8">'+icon(t.kind)+'</span><h2 id="sheetTitle">'+t.name+'</h2></div><p>'+SPECIAL_INFO[t.kind]+'</p><div class="modal-footer">'+button('close','Back to game','modal-primary')+'</div>';
+  showSheet({type:'square'},wrapSheet('Board space',body));
+}
+function showRules(){
+  const rows=[
+    ['Roll and move','Both labs begin at Start with 450 credits. Roll two dice and move clockwise by their sum. Each crossing of Start pays 100 credits. Each lab takes one turn per round, including on doubles.'],
+    ['Fund a station','Land on an unclaimed research site to fund it at the printed price. Other labs pay you the visiting fee when they land there. Click any square to inspect it.'],
+    ['Earn a review grant','On an unclaimed or your own station you can answer one question per landing for 30 credits. Peer Review pays 40, and Symposium pays 60. You may consult the research card before answering.'],
+    ['Develop a district','Revisit your own station and pay 60 credits to upgrade it once. This doubles its fee. Owning all three stations of a color doubles every fee in that district again.'],
+    ['Win the game','After both labs finish the last round, add cash, the purchase cost of stations and upgrades, and 90 credits per complete district. Highest total wins. Equal totals share the win. A lab that cannot cover a required payment loses immediately.']
+  ];
+  const list=rows.map(([a,b],i)=>'<li><span class="rule-num">'+(i+1)+'</span><div><strong>'+a+'</strong><p>'+b+'</p></div></li>').join('');
+  const body='<h2 id="sheetTitle">How to play</h2><p class="lead">Build the most valuable research lab by funding stations, collecting visiting fees and answering questions about real papers.</p><ol class="rules-list">'+list+'</ol><div class="sheet-rule"></div><h3>About the research cards</h3><p class="game-note">The atlas links each result to its source. OpenAI cards describe claims in AI-written preprints. Wang et al. cards describe numerical profiles obtained with machine learning. Grants, prices and visiting fees are game mechanics.</p><p class="game-note">Solo play uses a built-in computer opponent. Choose Two players under New game for pass-and-play. The table saves in this browser when local storage is available.</p><div class="modal-footer"><a class="download-link" href="./fourier-and-fortune.html" download="fourier-and-fortune.html">'+icon('download')+'Download offline HTML</a>'+button('close','Back to game','modal-primary')+'</div>';
+  showSheet({type:'rules'},wrapSheet('Rulebook',body));
+}
+function showNew(){
+  const modeOption=(v,n)=>'<label><input type="radio" name="mode" value="'+v+'" '+(table.mode===v?'checked':'')+'>'+n+'</label>';
+  const lengths=ROUNDS.map(n=>'<label><input type="radio" name="rounds" value="'+n+'" '+(table.limit===n?'checked':'')+'>'+n+' rounds</label>').join('');
+  const body='<h2 id="sheetTitle">New game</h2><p class="lead">Choose who’s at the table and how many rounds to play.</p><form id="newForm"><fieldset><legend>Players</legend><div class="radio-row">'+modeOption('solo','Solo vs computer')+modeOption('local','Two players')+'</div></fieldset><fieldset><legend>Game length</legend><div class="radio-row">'+lengths+'</div></fieldset><p class="game-note">Starting a new game replaces the current table.</p><div class="modal-footer"><button type="button" class="atlas-back" data-action="close">Keep current game</button><button class="btn modal-primary" type="submit">Start new game</button></div></form>';
+  showSheet({type:'new'},wrapSheet('Game setup',body));
+}
+function showPortfolio(idx){
+  if(idx!==0&&idx!==1)return;
+  const items=owned(table,idx),list=items.length?items.map(([at,p])=>{
+    const c=RESEARCH[TRACK[at].id],g=GROUPS[c.group];
+    return '<button class="atlas-card" data-action="card" data-id="'+TRACK[at].id+'"><span class="atlas-icon" style="--art:'+g.ink+';--tint:'+g.tint+'">'+icon(TRACK[at].id)+'</span><span><strong>'+c.name+'</strong><small>'+(p.level===2?'Institute':'Station')+' · '+feeAt(table,at)+' cr visiting fee</small></span></button>';
+  }).join(''):'<p class="game-note">The lab can fund its first station by landing on an unclaimed research site.</p>';
+  const body='<h2 id="sheetTitle">'+LABS[idx]+'</h2><div class="card-stats"><span>Funding · '+table.labs[idx].cash+' cr</span><span>Net worth · '+worth(table,idx)+' cr</span></div><h3>Stations</h3><div class="atlas-grid">'+list+'</div><div class="modal-footer">'+button('close','Back to game','modal-primary')+'</div>';
+  showSheet({type:'portfolio'},wrapSheet('Lab portfolio',body));
+}
+function showScore(){
+  if(table.phase!=='over')return;
+  const row=(label,a,b)=>'<tr><th scope="row">'+label+'</th><td>'+a+'</td><td>'+b+'</td></tr>';
+  const body='<h2 id="sheetTitle">'+outcomeTitle()+'</h2><p class="lead">'+(table.result.bankrupt===null?'The higher final worth takes the game.':'A required payment exceeded '+LABS[table.result.bankrupt]+'’s available funding.')+'</p><table class="summary-table"><thead><tr><th>Credits</th><th>Fourier Lab</th><th>Euler Lab</th></tr></thead><tbody>'+row('Funding',table.labs[0].cash,table.labs[1].cash)+row('Stations & upgrades',assets(table,0),assets(table,1))+row('District bonuses',districts(table,0).length*DISTRICT_BONUS,districts(table,1).length*DISTRICT_BONUS)+'</tbody><tfoot>'+row('Net worth',worth(table,0),worth(table,1))+'</tfoot></table><div class="modal-footer"><button class="atlas-back" data-action="close">View board</button>'+button('new','Play again','modal-primary')+'</div>';
+  showSheet({type:'score'},wrapSheet('Final accounts',body));
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-action]');if(!b||b.disabled)return;
+  const a=b.dataset.action;
+  if(a==='close'){dialog.close();return;}
+  if(a==='atlas'||a==='atlas-filter'){showAtlas(b.dataset.group||'all',a==='atlas-filter');return;}
+  if(a==='rules'){showRules();return;}if(a==='new'){showNew();return;}
+  if(a==='card'){showCard(b.dataset.id);return;}if(a==='tile'){showTile(Number(b.dataset.at));return;}
+  if(a==='portfolio'){showPortfolio(Number(b.dataset.lab));return;}if(a==='score'){showScore();return;}
+  if(a==='desk'){$('turnPanel').scrollIntoView({block:'start'});$('turnPanel').focus({preventScroll:true});return;}
+  play(a,Number(b.dataset.value));
+});
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='newForm')return;e.preventDefault();const data=new FormData(e.target),n=Number(data.get('rounds'));
+  clearTimeout(walkTimer);clearTimeout(botTimer);motion=null;
+  table=beginGame(data.get('mode')==='local'?'local':'solo',ROUNDS.includes(n)?n:12);
+  saveTable(table);dialog.close();render();announce('A new game has started. Fourier Lab plays first.');
+  window.scrollTo({top:0,behavior:'instant'});
+});
+dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close();}});
+dialog.addEventListener('close',()=>{modalView=null;scheduleBot();});
+document.addEventListener('visibilitychange',scheduleBot);
+window.addEventListener('pagehide',()=>{clearTimeout(botTimer);});
+window.addEventListener('pageshow',scheduleBot);
+function refreshArt(){paintIcons(document);drawWave($('waveArt'));}
+let paintFrame=0;
+function queueArt(){cancelAnimationFrame(paintFrame);paintFrame=requestAnimationFrame(refreshArt);}
+layBoard();render();queueArt();
+if(window.ResizeObserver)new ResizeObserver(queueArt).observe($('board'));
+else window.addEventListener('resize',queueArt);
+
+})();</script>
+</body></html>
